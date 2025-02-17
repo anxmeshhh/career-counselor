@@ -40,7 +40,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'frontend',
-    'rest_framework', 
+    'rest_framework',
+    
 ]
 
 MIDDLEWARE = [
@@ -52,6 +53,10 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+LOGIN_URL = '/login/'  # Ensure your login URL is correct
+LOGIN_REDIRECT_URL = '/home/'  # Redirect after login
+LOGOUT_REDIRECT_URL = '/'  # Redirect after logout
 
 ROOT_URLCONF = 'career_counseling.urls'
 
@@ -138,3 +143,5 @@ STATICFILES_DIRS = [os.path.join(BASE_DIR, 'frontend/static')]
 
 
 
+
+LOGIN_URL = '/login/'  # Change this to your actual login URL

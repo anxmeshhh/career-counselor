@@ -45,3 +45,23 @@ class CustomUser(AbstractUser):
 
     def __str__(self):
         return self.email
+
+
+
+
+from django.db import models
+
+class File:  # Not inheriting from models.Model since we're using raw SQL
+    def __init__(self, user_id, full_name, email, phone, age, experience_level, city, state, country, skills, education, interests):
+        self.user_id = user_id
+        self.full_name = full_name
+        self.email = email
+        self.phone = phone
+        self.age = age
+        self.experience_level = experience_level
+        self.city = city
+        self.state = state
+        self.country = country
+        self.skills = skills
+        self.education = education
+        self.interests = interests

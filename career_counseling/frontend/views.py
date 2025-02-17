@@ -113,3 +113,129 @@ def index(request):
 
 def profile_view(request):
     return render(request, 'profile.html')
+
+def file_view(request):
+    return render(request, "file.html")  # Render the file.html template
+
+
+from django.shortcuts import render
+
+def skill_management_view(request):
+    return render(request, "skillmanagement.html")  # Renders the skill management page
+
+
+from django.http import JsonResponse
+
+
+def save_profile(request):
+    if request.method != "POST":
+        return JsonResponse({"error": "Invalid request method"}, status=405)
+
+    connection = get_db_connection()
+    if not connection:
+        return JsonResponse({"error": "Database connection failed"}, status=500)
+
+    cursor = connection.cursor()
+
+    try:
+        # Get form data
+        email = request.POST.get("email", "").strip()
+        name = request.POST.get("name", "").strip()
+        phone = request.POST.get("phone", "").strip()
+        age = request.POST.get("age", "").strip()
+        experience = request.POST.get("experience", "").strip()
+        city = request.POST.get("city", "").strip()
+        state = request.POST.get("state", "").strip()
+        country = request.POST.get("country", "").strip()
+        skills = request.POST.get("skills", "").strip()
+        education = request.POST.get("education", "").strip()
+        interests = request.POST.get("interests", "").strip()
+
+        # Check if email exists
+        cursor.execute("SELECT 1 FROM user_profiles WHERE email = %s", (email,))
+        profile_exists = cursor.fetchone()
+
+        if profile_exists:
+            # Update profile
+            sql = """
+                UPDATE user_profiles 
+                SET name=%s, phone=%s, age=%s, experience=%s, city=%s, state=%s, 
+                    country=%s, skills=%s, education=%s, interests=%s
+                WHERE email=%s
+            """
+            values = (name, phone, age, experience, city, state, country, skills, education, interests, email)
+        else:
+            # Insert new profile
+            sql = """
+                INSERT INTO user_profiles (email, name, phone, age, experience, city, state, country, skills, education, interests)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            """
+            values = (email, name, phone, age, experience, city, state, country, skills, education, interests)
+
+        cursor.execute(sql, values)
+        connection.commit()
+
+        return JsonResponse({"message": "Profile saved successfully!"}, status=200)
+
+    except Exception as e:
+        return JsonResponse({"error": f"Database error: {str(e)}"}, status=500)
+
+    finally:
+        cursor.close()
+        connection.close()
+
+
+
+from django.http import JsonResponse
+import mysql.connector
+
+
+def save_skill(request):
+    if request.method != "POST":
+        return JsonResponse({"error": "Invalid request method"}, status=405)
+
+    print("Received Data:", request.POST)  # Debugging: Check what data is received
+
+    connection = get_db_connection()
+    if not connection:
+        return JsonResponse({"error": "Database connection failed"}, status=500)
+
+    cursor = connection.cursor()
+
+    try:
+        # Get form data (trim to avoid spaces)
+        skill_name = request.POST.get("skill_name", "").strip()
+        skill_id = request.POST.get("skill_id", "").strip()
+        skill_category = request.POST.get("skill_category", "").strip()
+        skill_type = request.POST.get("skill_type", "").strip()
+        skill_level = request.POST.get("skill_level", "").strip()
+        learning_status = request.POST.get("learning_status", "").strip()
+        certifications = request.POST.get("certifications", "").strip()
+        learning_notes = request.POST.get("learning_notes", "").strip()
+
+        print("Parsed Data:", skill_name, skill_id, skill_category, skill_type, skill_level, learning_status, certifications, learning_notes)
+
+        # Ensure required fields are not empty
+        if not skill_name or not skill_id or not skill_category or not skill_type or not skill_level or not learning_status:
+            return JsonResponse({"error": "Please fill all required fields."}, status=400)
+
+        # Insert into database
+        sql = """
+            INSERT INTO skills (skill_name, skill_id, skill_category, skill_type, 
+                                skill_level, learning_status, certifications, learning_notes) 
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+        """
+        values = (skill_name, skill_id, skill_category, skill_type, skill_level, learning_status, certifications, learning_notes)
+
+        cursor.execute(sql, values)
+        connection.commit()
+
+        return JsonResponse({"message": "Skill saved successfully!"}, status=200)
+
+    except Exception as e:
+        return JsonResponse({"error": f"Database error: {str(e)}"}, status=500)
+
+    finally:
+        cursor.close()
+        connection.close()
+

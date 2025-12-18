@@ -16,4 +16,9 @@ streamlit
 google-generativeai
 python-dotenv
 pdf2image
+langchain
+langchain_google_genai
+google-generativeai
+faiss-cpu
+langchain_community
 

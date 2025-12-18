@@ -275,3 +275,4 @@ input:valid:not(:placeholder-shown),
 select:valid:not(:placeholder-shown) {
     border-color: #00ff00;
 }
+

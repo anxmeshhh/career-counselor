@@ -10,23 +10,16 @@
 <body>
     <div class="container">
         <div class="skill-card">
-            <!-- Logo -->
             <div class="logo" style="margin-top: 10px;">
                 <h1>Career Hub</h1>
             </div>
-
-            <!-- Header -->
             <div class="card-header">
                 <h1>Skill Management</h1>
                 <p class="header-subtitle">Track and manage your professional skills</p>
             </div>
-
-            <!-- Main Content -->
             <div class="card-content">
-                <form id="skillForm" method="POST">
+                <form id="skillForm" method="POST" action="{% url 'save_skill' %}">
                     {% csrf_token %}
-
-                    <!-- Basic Skill Information -->
                     <div class="section">
                         <h2>Basic Skill Information</h2>
                         <div class="form-grid">
@@ -34,15 +27,9 @@
                                 <label for="skillName">Skill Name</label>
                                 <input type="text" id="skillName" name="skill_name" placeholder="Enter skill name" required>
                             </div>
-
-                            <div class="form-group">
-                                <label for="skillId">Skill ID</label>
-                                <input type="text" id="skillId" name="skill_id" placeholder="Enter skill ID" required>
-                            </div>
                         </div>
                     </div>
-
-                    <!-- Skill Classification -->
+                    
                     <div class="section">
                         <h2>Skill Classification</h2>
                         <div class="form-grid">
@@ -57,7 +44,6 @@
                                     <option value="language">Programming Language</option>
                                 </select>
                             </div>
-
                             <div class="form-group">
                                 <label for="skillType">Skill Type</label>
                                 <select id="skillType" name="skill_type" required>
@@ -71,7 +57,6 @@
                         </div>
                     </div>
 
-                    <!-- Skill Proficiency -->
                     <div class="section">
                         <h2>Skill Proficiency</h2>
                         <div class="form-grid">
@@ -85,7 +70,6 @@
                                     <option value="expert">Expert</option>
                                 </select>
                             </div>
-
                             <div class="form-group">
                                 <label for="learningStatus">Learning Status</label>
                                 <select id="learningStatus" name="learning_status" required>
@@ -99,7 +83,6 @@
                         </div>
                     </div>
 
-                    <!-- Certifications -->
                     <div class="section">
                         <h2>Related Certifications</h2>
                         <div class="form-group">
@@ -108,7 +91,6 @@
                         </div>
                     </div>
 
-                    <!-- Additional Notes -->
                     <div class="section">
                         <h2>Learning Notes</h2>
                         <div class="form-group">
@@ -117,64 +99,48 @@
                         </div>
                     </div>
 
-                    <!-- Action Buttons -->
                     <div class="form-actions">
                         <button type="submit" class="btn-primary">Save Skill</button>
                         <button type="reset" class="btn-secondary">Clear Form</button>
                     </div>
                 </form>
+
+                <!-- Skills Display Table -->
+                {% if skills %}
+                <div class="section">
+                    <h2>Saved Skills</h2>
+                    <table border="1">
+                        <thead>
+                            <tr>
+                                <th>Skill Name</th>
+                                <th>Category</th>
+                                <th>Type</th>
+                                <th>Level</th>
+                                <th>Status</th>
+                                <th>Certifications</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for skill in skills %}
+                            <tr>
+                                <td>{{ skill.skill_name }}</td>
+                                <td>{{ skill.skill_category }}</td>
+                                <td>{{ skill.skill_type }}</td>
+                                <td>{{ skill.skill_level }}</td>
+                                <td>{{ skill.learning_status }}</td>
+                                <td>{{ skill.certifications|default:"None" }}</td>
+                                <td>{{ skill.learning_notes|default:"None" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% endif %}
             </div>
         </div>
     </div>
-
-    <!-- JavaScript for Handling Form Submission -->
-    <script>
-        <script>
-            document.getElementById("skillForm").addEventListener("submit", function(event) {
-                event.preventDefault(); 
-            
-                let formData = new FormData(this);
-                let csrfToken = document.querySelector('input[name="csrfmiddlewaretoken"]').value;
-            
-                fetch("/save-skill/", {
-                    method: "POST",
-                    headers: { "X-CSRFToken": csrfToken },
-                    body: formData
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.message) {
-                        alert("✅ " + data.message);
-                    } else {
-                        alert("❌ " + data.error);
-                    }
-                })
-                .catch(error => {
-                    console.error("Error:", error);
-                    alert("❌ Something went wrong. Please try again.");
-                });
-            });
-            
-            // Populate Form with Existing Data
-            window.onload = function() {
-                fetch("/skill-management/")
-                .then(response => response.json())
-                .then(data => {
-                    if (data.skills) {
-                        document.getElementById("skillName").value = data.skills.skill_name;
-                        document.getElementById("skillId").value = data.skills.skill_id;
-                        document.getElementById("skillCategory").value = data.skills.skill_category;
-                        document.getElementById("skillType").value = data.skills.skill_type;
-                        document.getElementById("skillLevel").value = data.skills.skill_level;
-                        document.getElementById("learningStatus").value = data.skills.learning_status;
-                        document.getElementById("certifications").value = data.skills.certifications;
-                        document.getElementById("learningNotes").value = data.skills.learning_notes;
-                    }
-                })
-                .catch(error => console.error("Error fetching user skills:", error));
-            };
-            </script>
-            
-    </script>
+    
+    
 </body>
 </html>

@@ -69,72 +69,72 @@
                         <h2>Basic Information</h2>
                         <div class="form-group">
                             <label for="name">Full Name</label>
-                            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                            <input type="text" id="name" name="name" value="{{ user_profile.name }}" required>
                         </div>
                         <div class="form-group">
                             <label for="email">Email</label>
-                            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                            <input type="email" id="email" name="email" value="{{ user_profile.email }}" required>
                         </div>
                         <div class="form-group">
                             <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone" name="phone" placeholder="Enter phone number" required>
+                            <input type="tel" id="phone" name="phone" value="{{ user_profile.phone }}" required>
                         </div>
                         <div class="form-group">
                             <label for="age">Age</label>
-                            <input type="number" id="age" name="age" placeholder="Enter your age" min="18" max="100" required>
+                            <input type="number" id="age" name="age" value="{{ user_profile.age }}" required>
                         </div>
                         <div class="form-group">
                             <label for="experience">Experience Level</label>
                             <select id="experience" name="experience" required>
                                 <option value="">Select experience level</option>
-                                <option value="entry">Entry Level</option>
-                                <option value="intermediate">Intermediate</option>
-                                <option value="expert">Expert</option>
-                                <option value="senior">Senior</option>
+                                <option value="entry" {% if user_profile.experience == "entry" %}selected{% endif %}>Entry Level</option>
+                                <option value="intermediate" {% if user_profile.experience == "intermediate" %}selected{% endif %}>Intermediate</option>
+                                <option value="expert" {% if user_profile.experience == "expert" %}selected{% endif %}>Expert</option>
+                                <option value="senior" {% if user_profile.experience == "senior" %}selected{% endif %}>Senior</option>
                             </select>
                         </div>
                     </div>
-
+                    
                     <!-- Location Section -->
                     <div class="section">
                         <h2>Location</h2>
                         <div class="form-grid">
                             <div class="form-group">
                                 <label for="city">City</label>
-                                <input type="text" id="city" name="city" placeholder="Enter city" required>
+                                <input type="text" id="city" name="city" value="{{ user_profile.city }}" required>
                             </div>
                             <div class="form-group">
                                 <label for="state">State</label>
-                                <input type="text" id="state" name="state" placeholder="Enter state" required>
+                                <input type="text" id="state" name="state" value="{{ user_profile.state }}" required>
                             </div>
                             <div class="form-group">
                                 <label for="country">Country</label>
-                                <input type="text" id="country" name="country" placeholder="Enter country" required>
+                                <input type="text" id="country" name="country" value="{{ user_profile.country }}" required>
                             </div>
                         </div>
                     </div>
-
+                    
                     <!-- Skills & Education Section -->
                     <div class="section">
                         <h2>Skills & Education</h2>
                         <div class="form-grid">
                             <div class="form-group">
                                 <label for="skills">Skills</label>
-                                <textarea id="skills" name="skills" placeholder="Enter your skills (comma separated)" required></textarea>
+                                <textarea id="skills" name="skills" required>{{ user_profile.skills }}</textarea>
                             </div>
                             <div class="form-group">
                                 <label for="education">Education</label>
-                                <textarea id="education" name="education" placeholder="Enter your educational background" required></textarea>
+                                <textarea id="education" name="education" required>{{ user_profile.education }}</textarea>
                             </div>
                         </div>
                     </div>
-
+                    
                     <!-- Interests Section -->
                     <div class="section">
                         <h2>Interests</h2>
                         <div class="form-group">
                             <label for="interests">Interests & Hobbies</label>
-                            <textarea id="interests" name="interests" placeholder="Enter your interests and hobbies" required></textarea>
+                            <textarea id="interests" name="interests" required>{{ user_profile.interests }}</textarea>
                         </div>
                     </div>
 

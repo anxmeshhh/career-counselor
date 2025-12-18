@@ -144,4 +144,4 @@ STATICFILES_DIRS = [os.path.join(BASE_DIR, 'frontend/static')]
 
 
 
-LOGIN_URL = '/login/'  # Change this to your actual login URL
+LOGIN_URL = '/login/' 
